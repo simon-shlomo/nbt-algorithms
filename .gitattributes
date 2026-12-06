@@ -1,0 +1,4 @@
+*.f64 binary
+tests/reference/nbt_GetAmplitudeEnvelope.m -text
+tests/reference/nbt_doDFA.m -text
+tests/reference/nbt_filter_fir.m -text

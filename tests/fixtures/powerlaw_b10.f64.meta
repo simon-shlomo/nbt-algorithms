@@ -1,0 +1,15 @@
+file: powerlaw_b10.f64
+what: spectral synthesis, power 1/f^1, random phases (numpy default_rng(50000), uniform), zero mean, unit variance, 20 min at 100 Hz; expected alpha = (beta+1)/2 = 1; tolerance 0.03; fit 1-100 s, calc 0.1-100 s, NBT windows, 'subtract'; reference over seeds 50000-50019: mean 0.9984, sd 0.0072, max |dev| 0.0222; this realisation (seed 50000): 0.9987
+generator: tests/fixtures/make_fixtures.py
+date: 2026-11-29
+sha256: bdce498e33a2b6c3509751bc6913faf309a25a0db91e0cf487e8e8cd5b699557
+python: 3.12.3
+numpy: 2.5.5
+scipy: 1.18.1
+crosci: 0.1.13
+crosci source: https://pypi.org/project/crosci/
+crosci licence: Academic Public License (numbers only)
+platform: macOS-26.7.1-arm64-arm-64bit
+beta: 1
+alpha: 1
+tolerance: 0.03

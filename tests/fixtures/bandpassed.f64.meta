@@ -1,0 +1,12 @@
+file: bandpassed.f64
+what: white noise, 8-13 Hz, zero mean
+generator: tests/fixtures/make_fixtures.py
+date: 2026-11-28
+sha256: 6125595731854650bf15c14ecc61c1741a8500aba0dd32abab4b6514639e4ce3
+python: 3.12.3
+numpy: 2.5.5
+scipy: 1.18.1
+crosci: 0.1.13
+crosci source: https://pypi.org/project/crosci/
+crosci licence: Academic Public License (numbers only)
+platform: macOS-26.7.1-arm64-arm-64bit

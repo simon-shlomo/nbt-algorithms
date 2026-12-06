@@ -1,0 +1,12 @@
+file: expected_nbtwin_a.txt
+what: signal_a: subtract, NBT windows (n+1)
+generator: tests/fixtures/make_fixtures.py
+date: 2026-11-28
+sha256: 511c0479e92dda809a37d1c3753d16e57a3497fed9b42ffc101f1a48b3845670
+python: 3.12.3
+numpy: 2.5.5
+scipy: 1.18.1
+crosci: 0.1.13
+crosci source: https://pypi.org/project/crosci/
+crosci licence: Academic Public License (numbers only)
+platform: macOS-26.7.1-arm64-arm-64bit

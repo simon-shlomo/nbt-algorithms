@@ -1,0 +1,9 @@
+file: dcstep.f64
+what: 10 Hz sine, DC step 200, [x; a]
+generator: tests/reference/make_envelope_reference.py
+date: 2026-12-02
+sha256: bc2432e6a3eba46511bb040e507d851629d1f2e09fd55e4018d35967a04a3413
+python: 3.12.3
+numpy: 2.5.4
+scipy: 1.18.1
+platform: macOS-26.7.1-arm64-arm-64bit

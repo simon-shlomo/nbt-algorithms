@@ -1,0 +1,9 @@
+file: dcstep.txt
+what: deviation of the envelope from 1 before the step (samples ntaps+1 .. N/2-ntaps)
+generator: tests/reference/make_envelope_reference.py
+date: 2026-12-02
+sha256: 265338bc1d0a594e4522a45789e359b71a6ea44f1b20bd49b27894a7ad377e9a
+python: 3.12.3
+numpy: 2.5.4
+scipy: 1.18.1
+platform: macOS-26.7.1-arm64-arm-64bit

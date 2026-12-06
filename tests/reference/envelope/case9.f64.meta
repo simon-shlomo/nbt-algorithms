@@ -1,0 +1,9 @@
+file: case9.f64
+what: taps, input, filtered, envelope of case9
+generator: tests/reference/make_envelope_reference.py
+date: 2026-12-02
+sha256: b40aa7be6972ef34624004c461156c9aac02db287073488fd64400988fb74e38
+python: 3.12.3
+numpy: 2.5.4
+scipy: 1.18.1
+platform: macOS-26.7.1-arm64-arm-64bit

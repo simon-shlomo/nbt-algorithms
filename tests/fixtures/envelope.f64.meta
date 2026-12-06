@@ -1,0 +1,12 @@
+file: envelope.f64
+what: |hilbert| of bandpassed, mean > 0
+generator: tests/fixtures/make_fixtures.py
+date: 2026-11-29
+sha256: 6896302a095dcd54ba26db09919394a02e3f85f14d5fa8b6b7b1c765610d3f05
+python: 3.12.3
+numpy: 2.5.5
+scipy: 1.18.1
+crosci: 0.1.13
+crosci source: https://pypi.org/project/crosci/
+crosci licence: Academic Public License (numbers only)
+platform: macOS-26.7.1-arm64-arm-64bit

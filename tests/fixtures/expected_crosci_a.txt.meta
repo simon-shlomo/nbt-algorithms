@@ -1,0 +1,12 @@
+file: expected_crosci_a.txt
+what: signal_a: subtract, crosci windows
+generator: tests/fixtures/make_fixtures.py
+date: 2026-11-28
+sha256: 2719a9419f4cf754ffeccc128c1574e095b419f4498f3f8687418c48829062bf
+python: 3.12.3
+numpy: 2.5.5
+scipy: 1.18.1
+crosci: 0.1.13
+crosci source: https://pypi.org/project/crosci/
+crosci licence: Academic Public License (numbers only)
+platform: macOS-26.7.1-arm64-arm-64bit

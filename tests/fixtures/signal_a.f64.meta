@@ -1,0 +1,12 @@
+file: signal_a.f64
+what: white noise + 5, 6 min at 100 Hz
+generator: tests/fixtures/make_fixtures.py
+date: 2026-11-28
+sha256: 2b597c14febba8c0ee7fb1be20623a253fea2d1284827f9b8155e0c59fa0dc20
+python: 3.12.3
+numpy: 2.5.5
+scipy: 1.18.1
+crosci: 0.1.13
+crosci source: https://pypi.org/project/crosci/
+crosci licence: Academic Public License (numbers only)
+platform: macOS-26.7.1-arm64-arm-64bit

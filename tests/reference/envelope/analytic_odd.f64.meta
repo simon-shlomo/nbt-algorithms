@@ -1,0 +1,9 @@
+file: analytic_odd.f64
+what: x, real and imaginary analytic signal, N 1001
+generator: tests/reference/make_envelope_reference.py
+date: 2026-12-02
+sha256: 7a4fcef3e12192c7f5166f3b9e06863c2578e678eb994b5bef4b7e8666bc9bce
+python: 3.12.3
+numpy: 2.5.4
+scipy: 1.18.1
+platform: macOS-26.7.1-arm64-arm-64bit

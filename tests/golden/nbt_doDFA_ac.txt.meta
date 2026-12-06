@@ -1,0 +1,7 @@
+file: nbt_doDFA_ac.txt
+what: nbt_doDFA on [signal_a signal_c], defaults of the old NBT
+generator: tests/reference/make_golden.m, nbt_golden_dfa.m, shims/
+source: NBTpublic 3d5f8eb4b0336926cf2e2bd3b1bc8b3e1a378f98 Biomarkers/nbt_DFA/nbt_doDFA.m
+tool: GNU Octave 11.3.0
+arch: aarch64-apple-darwin25.4.0
+date: 2026-11-29

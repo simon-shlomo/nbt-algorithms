@@ -1,0 +1,9 @@
+file: roundoff.txt
+what: a low-pass roundoff case
+generator: tests/reference/make_envelope_reference.py
+date: 2026-12-02
+sha256: 95dd49b19224adc5ef349ec4062aa48b0de9f20a3c8e388ca0ac2cd4a6ed06c6
+python: 3.12.3
+numpy: 2.5.4
+scipy: 1.18.1
+platform: macOS-26.7.1-arm64-arm-64bit

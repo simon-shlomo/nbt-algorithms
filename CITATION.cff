@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below and this software (nbt-algorithms 0.1.0)."
+title: nbt-algorithms
+version: 0.1.0
+license: GPL-3.0-or-later
+repository-code: https://github.com/simon-shlomo/nbt-algorithms
+date-released: 2026-12-06
+authors:
+  - family-names: Poil
+    given-names: Simon-Shlomo
+preferred-citation:
+  type: article
+  title: "Detrended Fluctuation Analysis: A Scale-Free View on Neuronal Oscillations"
+  authors:
+    - family-names: Hardstone
+      given-names: Richard
+    - family-names: Poil
+      given-names: Simon-Shlomo
+    - family-names: Schiavone
+      given-names: Giuseppina
+    - family-names: Jansen
+      given-names: Rick
+    - family-names: Nikulin
+      given-names: Vadim V.
+    - family-names: Mansvelder
+      given-names: Huibert D.
+    - family-names: Linkenkaer-Hansen
+      given-names: Klaus
+  journal: Frontiers in Physiology
+  volume: 3
+  start: 450
+  year: 2012
+  doi: 10.3389/fphys.2012.00450
+references:
+  - type: article
+    title: "Detrended Fluctuation Analysis: A Scale-Free View on Neuronal Oscillations"
+    authors:
+      - family-names: Hardstone
+        given-names: Richard
+      - family-names: Poil
+        given-names: Simon-Shlomo
+      - family-names: Schiavone
+        given-names: Giuseppina
+      - family-names: Jansen
+        given-names: Rick
+      - family-names: Nikulin
+        given-names: Vadim V.
+      - family-names: Mansvelder
+        given-names: Huibert D.
+      - family-names: Linkenkaer-Hansen
+        given-names: Klaus
+    journal: Frontiers in Physiology
+    volume: 3
+    start: 450
+    year: 2012
+    doi: 10.3389/fphys.2012.00450

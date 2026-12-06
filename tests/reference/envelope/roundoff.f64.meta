@@ -1,0 +1,9 @@
+file: roundoff.f64
+what: low-pass taps, fs 109, lp 10.9
+generator: tests/reference/make_envelope_reference.py
+date: 2026-12-02
+sha256: 89fa0723dd348d76401aa192fb2da5dde5f584c42a2097926234de19f0d8bc12
+python: 3.12.3
+numpy: 2.5.4
+scipy: 1.18.1
+platform: macOS-26.7.1-arm64-arm-64bit

@@ -1,0 +1,7 @@
+fs: 250
+N: 300000
+alpha: 0.75
+FitRange: 5 90
+CalcRange: 0.10000000000000001 120
+pipelinealpha: 0.74415775859214772
+modulationalpha: 0.74196140192032289

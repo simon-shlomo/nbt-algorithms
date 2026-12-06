@@ -1,0 +1,13 @@
+file: lrtc.txt
+what: the LRTC case
+generator: tests/reference/make_envelope_reference.py
+date: 2026-12-02
+sha256: 67c2befc775850601ba8bb06ae1d0096d2d63f4f28f752acce413095303028d8
+python: 3.12.3
+numpy: 2.5.4
+scipy: 1.18.1
+platform: macOS-26.7.1-arm64-arm-64bit
+target alpha: 0.75 = (beta + 1)/2, beta 0.5
+modulation alpha, 20 seeds, mean sd min max: 0.75246916982333567 0.0084338748462776617 0.73946983020158763 0.77035969621911449
+pipeline alpha, 20 seeds, mean sd min max: 0.75476757458502008 0.0084310008075046718 0.74122079404052721 0.77216746014840654
+stored seed: 1000

@@ -1,0 +1,5 @@
+fs: 109
+lp: 10.9
+order: 19
+alternative: 20
+ntaps: 20
