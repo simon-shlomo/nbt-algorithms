@@ -11,5 +11,5 @@ function v = version()
 % Foundation, either version 3 of the License, or (at
 % your option) any later version. See LICENSE.
 
-v = '0.1.0';
+v = '0.1.1';
 end

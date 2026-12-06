@@ -1,5 +1,7 @@
 # nbt-algorithms
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889906.svg)](https://doi.org/10.5281/zenodo.24889906)
+
 The classic NBT algorithms in plain MATLAB, with no toolboxes.
 DFA tested against the original code, run in GNU Octave; filter
 and envelope against a SciPy transliteration of it.
@@ -86,9 +88,9 @@ addpath(pwd); run('examples/dfa_example.m')
 
 | Function | What | Status |
 |---|---|---|
-| `nbt_dfa` | Detrended fluctuation analysis | 0.1.0 |
-| `nbt_fir_bandpass` | NBT's causal Hamming FIR filter (`envelope/README.md`) | 0.1.0 |
-| `nbt_amplitude_envelope` | Band-limited amplitude envelope | 0.1.0 |
+| `nbt_dfa` | Detrended fluctuation analysis | 0.1.1 |
+| `nbt_fir_bandpass` | NBT's causal Hamming FIR filter (`envelope/README.md`) | 0.1.1 |
+| `nbt_amplitude_envelope` | Band-limited amplitude envelope | 0.1.1 |
 
 ## nbt_dfa
 
@@ -249,10 +251,14 @@ The full run takes about 7 minutes. See `tests/README.md`.
 
 Cite both the software and the method's paper:
 
-> Poil SS (2026) nbt-algorithms, version 0.1.0 [software].
-> GPL-3.0-or-later.
+> Poil SS (2026) nbt-algorithms, version 0.1.1 [software].
+> GPL-3.0-or-later. doi:10.5281/zenodo.24889906
 > https://github.com/simon-shlomo/nbt-algorithms
 > (`CITATION.cff`)
+
+The DOI
+[10.5281/zenodo.24889906](https://doi.org/10.5281/zenodo.24889906)
+names all versions.
 
 > Hardstone R, Poil SS, Schiavone G, Jansen R, Nikulin VV,
 > Mansvelder HD, Linkenkaer-Hansen K (2012) Detrended fluctuation

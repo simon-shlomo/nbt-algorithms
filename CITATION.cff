@@ -1,7 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the paper below and this software (nbt-algorithms 0.1.0)."
+message: "If you use this software, please cite the paper below and this software (nbt-algorithms 0.1.1)."
 title: nbt-algorithms
-version: 0.1.0
+version: 0.1.1
+doi: 10.5281/zenodo.24889906
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24889906
+    description: Concept DOI, all versions
 license: GPL-3.0-or-later
 repository-code: https://github.com/simon-shlomo/nbt-algorithms
 date-released: 2026-12-06
