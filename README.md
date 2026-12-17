@@ -14,9 +14,10 @@ Derived from the Neurophysiological Biomarker Toolbox (NBT),
 (2001) and Simon-Shlomo Poil (2008, 2009); the FIR filter by
 Klaus Linkenkaer-Hansen (2007).
 
-MATLAB R2021a or newer (base MATLAB, no toolboxes), tested in CI
-on R2021a and R2026a; GNU Octave 8.4 or newer, tested in CI on 8.4
-and locally on 11.3.
+Tested on MATLAB R2021a and R2026a (base MATLAB, no toolboxes; in
+CI) and on GNU Octave 8.4 (in CI) and 11.3 (locally). Releases in
+between are expected to work but are not tested; older ones are not
+supported.
 
 What this is not: the full NBT. There is no GUI, statistics or
 database; only DFA, the FIR band-pass filter and the amplitude
@@ -37,8 +38,8 @@ addpath('/path/to/nbt-algorithms');
 nbt_setup();
 ```
 
-MATLAB R2021a or GNU Octave 8.4 or newer is needed (the oldest
-releases CI tests).
+It needs at least MATLAB R2021a or GNU Octave 8.4, the oldest
+releases tested.
 
 ## Layout
 
