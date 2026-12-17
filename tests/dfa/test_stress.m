@@ -120,12 +120,7 @@ o = {'Normalisation', 'mean', 'CalcRange', [0.1 10], ...
 x = three(6000) + 5;
 x(:, 2) = 2;
 w = 'nbt:dfa:constant';
-old = warning('query', w);
-restore = onCleanup(@() warning(old.state, w));
-warning('off', w);
-lastwarn('');
-r = run_dfa(x, o{:});
-[~, id] = lastwarn();
+[r, ~, id] = capture_warning(@() run_dfa(x, o{:}));
 assert_true(strcmp(id, w), ['want warning ' w ', got "' ...
   id '"']);
 assert_true(isnan(r.alpha(2)), ...

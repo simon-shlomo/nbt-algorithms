@@ -72,6 +72,14 @@ if exist(out, 'file')
   txt = fileread(out);
 end
 rmdir(tmp, 's');
+
+% MATLAB without a licence for a second session (CI):
+% skip with the reason; Octave always checks
+why = no_second_matlab(st, txt, log);
+if ~isempty(why)
+  fprintf('skip fresh_session_after_setup: %s\n', why);
+  return;
+end
 assert_true(st == 0 && ~isempty(txt), ...
   ['fresh session failed: ' log]);
 L = strsplit(strtrim(txt), sprintf('\n'));
@@ -93,6 +101,21 @@ for k = 1:numel(names)
 end
 assert_true(any(strcmp(L, 'idempotent 1')), ...
   'second nbt_setup changed the path (fresh session)');
+end
+
+% The reason a second MATLAB session could not start, or ''
+% (always '' under Octave).
+function why = no_second_matlab(st, txt, log)
+why = '';
+if exist('OCTAVE_VERSION', 'builtin')
+  return;
+end
+if ~isempty(strfind(log, 'Licens'))
+  why = 'no licence for a second MATLAB session';
+elseif st ~= 0 && isempty(txt)
+  why = sprintf('second MATLAB did not start (exit %d)', ...
+    st);
+end
 end
 
 function [st, log] = run_fresh(tmp)

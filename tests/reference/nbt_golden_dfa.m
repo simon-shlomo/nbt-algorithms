@@ -21,9 +21,12 @@ info = struct('converted_sample_frequency', fs, ...
   'condition', '', 'researcherID', '', ...
   'projectID', '', 'subjectID', '', 'channelID', 0);
 
-% nbt_doDFA prints channel numbers; keep the log quiet
-[~, obj] = evalc(['nbt_doDFA(X, info, fitr, ' ...
-  'calcr, 0.5, 0, 1, 10)']);
+% nbt_doDFA prints channel numbers; keep the log quiet.
+% The assignment sits inside evalc, because Octave 8 has
+% no evalc with several outputs.
+obj = [];
+evalc(['obj = nbt_doDFA(X, info, fitr, ' ...
+  'calcr, 0.5, 0, 1, 10);']);
 g.windows = obj.DFA_x(:);
 g.F = cell2mat(obj.DFA_y');
 g.alpha = obj.MarkerValues(:)';
