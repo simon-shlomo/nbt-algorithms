@@ -21,6 +21,9 @@ while ischar(line)
   k = strfind(line, ':');
   if ~isempty(k)
     key = strtrim(line(1:k(1) - 1));
+
+    % a valid field name in MATLAB and Octave alike
+    key = regexprep(key, '[^A-Za-z0-9_]', '_');
     s.(key) = sscanf(line(k(1) + 1:end), '%f')';
   end
   line = fgetl(fid);

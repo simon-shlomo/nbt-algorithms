@@ -194,6 +194,8 @@ function [y, a] = envelope(x, fs, hp, lp, dur)
 w = warning('off', 'all');
 restore = onCleanup(@() warning(w));
 info = struct('converted_sample_frequency', fs);
+y = [];
+a = [];
 evalc('y = nbt_filter_fir(x, hp, lp, fs, dur);');
 evalc(['a = nbt_GetAmplitudeEnvelope(x, info, ' ...
   'hp, lp, dur);']);
