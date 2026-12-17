@@ -1,9 +1,12 @@
-function run_tests(folder)
+function run_tests(folder, suites)
 % RUN_TESTS  Run every tests/test_*.m and fail closed.
 %
 % run_tests() runs the tests in this folder and its
 % subfolders (tests/common, tests/dfa, ...); run_tests(f)
-% those in folder f and its subfolders. The library is
+% those in folder f and its subfolders. run_tests(f, s)
+% also errors with nbt:tests:emptySuite when a subfolder
+% of f named in the cell s holds no test; with no
+% arguments s is common, dfa and envelope. The library is
 % put on the path by nbt_setup, and tests/common (the
 % shared test helpers) is added. Each test file is a
 % function that returns a cell of handles to its local
@@ -24,6 +27,9 @@ function run_tests(folder)
 here = fileparts(mfilename('fullpath'));
 if nargin < 1
   folder = here;
+  suites = {'common', 'dfa', 'envelope'};
+elseif nargin < 2
+  suites = {};
 end
 old = path();
 cleanup = onCleanup(@() path(old));
@@ -36,8 +42,10 @@ addpath(fullfile(here, 'common'));
 files = find_tests(folder);
 nrun = 0;
 nfail = 0;
+counts = zeros(1, numel(files));
 for i = 1:numel(files)
   [d, name] = fileparts(files{i});
+  before = nrun;
   addpath(d);
   try
     tests = feval(name);
@@ -45,6 +53,7 @@ for i = 1:numel(files)
     nrun = nrun + 1;
     nfail = nfail + 1;
     fprintf('FAIL %s: %s\n', name, err.message);
+    counts(i) = 1;
     continue
   end
   for j = 1:numel(tests)
@@ -59,6 +68,7 @@ for i = 1:numel(files)
         err.message, err.identifier);
     end
   end
+  counts(i) = nrun - before;
 end
 fprintf('%d tests, %d failed\n', nrun, nfail);
 if nrun == 0
@@ -67,6 +77,18 @@ end
 if nfail > 0
   error('nbt:tests:failed', '%d of %d tests failed', ...
     nfail, nrun);
+end
+empty = {};
+for k = 1:numel(suites)
+  sd = [fullfile(folder, suites{k}) filesep];
+  in = strncmp(files, sd, numel(sd));
+  if sum(counts(in)) == 0
+    empty{end + 1} = suites{k};
+  end
+end
+if ~isempty(empty)
+  error('nbt:tests:emptySuite', 'no tests in suite %s', ...
+    strjoin(empty, ', '));
 end
 end
 
