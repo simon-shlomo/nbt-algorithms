@@ -27,7 +27,8 @@ its local test functions. One line per test; the call errors
 
 - the suite in MATLAB R2021a (the oldest release MathWorks'
   `setup-matlab` installs) and R2026a, base MATLAB only;
-- the suite in GNU Octave (the Ubuntu 24.04 package);
+- the suite in GNU Octave 8.4 (the Ubuntu 24.04 package), the
+  oldest Octave the README names;
 - `make_golden_matlab` in MATLAB R2026a with the Signal Processing
   Toolbox: the vendored NBT code (`fir1`, `hilbert`, `nbt_doDFA`)
   regenerates the DFA golden, the filter and envelope cases, the
@@ -167,10 +168,11 @@ tests/    run_tests.m   common/  dfa/   fixtures/  reference/
 - `nbt_setup` adds the library's folders (only the root, `common/`,
   `dfa/` and `envelope/`; `common/` makes the package visible) to the path; calling it again changes nothing. A
   fresh Octave (`--no-init-file`) or MATLAB (`-batch`) session is
-  started to check it.
+  started to check it (skipped, with the reason printed, when MATLAB
+  cannot start a second session, as on CI without a licence).
 - The shared helpers are the package `nbtcore` in `common/+nbtcore/`
-  (called `nbtcore.check_signal` and so on; package folders need GNU
-  Octave 4.0 or newer, tested on 11.3.0). No `nbt_check_signal` or
+  (called `nbtcore.check_signal` and so on; the library needs MATLAB
+  R2021a or GNU Octave 8.4 or newer, the oldest releases CI tests). No `nbt_check_signal` or
   other flat helper name exists.
 - `X = nbtcore.check_signal(X, fs, name)`: a row vector becomes a
   column, single becomes double; errors `nbt:<name>:nonFinite`,
