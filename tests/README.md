@@ -14,8 +14,35 @@ the shared functions; `dfa/`: `nbt_dfa`; `envelope/`:
 `fixtures/` and `reference/` hold data and generators); it calls `nbt_setup` and
 adds `common/` (the test helpers); each returns a cell of handles to
 its local test functions. One line per test; the call errors
-(non-zero exit) with `nbt:tests:failed` on any failure and with
-`nbt:tests:noTests` when no test is found.
+(non-zero exit) with `nbt:tests:failed` on any failure, with
+`nbt:tests:noTests` when no test is found, and with
+`nbt:tests:emptySuite` when one of the suites `common`, `dfa` and
+`envelope` finds no test (`run_tests` with no arguments;
+`run_tests(folder, suites)` names other suites).
+
+## Continuous integration
+
+`.github/workflows/tests.yml` runs on pull requests, pushes to
+`main` and by hand:
+
+- the suite in MATLAB R2021a (the oldest release MathWorks'
+  `setup-matlab` installs) and R2026a, base MATLAB only;
+- the suite in GNU Octave (the Ubuntu 24.04 package);
+- `make_golden_matlab` in MATLAB R2026a with the Signal Processing
+  Toolbox: the vendored NBT code (`fir1`, `hilbert`, `nbt_doDFA`)
+  regenerates the DFA golden, the filter and envelope cases, the
+  analytic, roundoff and DC-step references and
+  `fixtures/envelope.f64`, and compares them with the committed
+  files at the suite's tolerances (DFA 1e-12, filter and envelope
+  1e-10, relative to the largest reference value). It also fails
+  when a `.meta` sidecar lacks `file`, `generator`, `date` or a
+  tool version. The regenerated values, `report.txt` and
+  `provenance.txt` (MATLAB and toolbox versions, arch, date,
+  commit) are uploaded as the artifact `golden-matlab`; the
+  committed references are never overwritten. Random signals,
+  crosci and Python DFA expectations and the LRTC alphas are made
+  by NumPy and crosci only and are not regenerated.
+
 
 ## The specification of `nbt_dfa` (from the tests)
 

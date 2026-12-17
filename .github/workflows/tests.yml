@@ -1,0 +1,97 @@
+name: tests
+
+# The test suite in MATLAB (base MATLAB, no toolboxes) and
+# GNU Octave, and the stored references regenerated with
+# the vendored NBT code in MATLAB with the Signal
+# Processing Toolbox (fir1, hilbert). MathWorks licenses
+# MATLAB for public repositories in these actions; no
+# secrets are used. The committed references are never
+# overwritten: the regenerated values and the comparison
+# go to an artifact.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  matlab:
+    name: MATLAB ${{ matrix.release }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # R2021a: the oldest release setup-matlab installs
+        # (the README names R2019b, which CI cannot reach).
+        # R2026a: a recent release, pinned so a new release
+        # does not change the run unannounced.
+        release: [R2021a, R2026a]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: matlab-actions/setup-matlab@31e8a613854930ab264642ff7484d4461689f95c # v3.2.1
+        with:
+          release: ${{ matrix.release }}
+      - name: Run the test suite
+        uses: matlab-actions/run-command@6ae2bf9f18a9a17cac2dea4f3b7c57b15ab36fde # v3.4.1
+        with:
+          command: cd tests; run_tests
+
+  matlab-references:
+    name: MATLAB regenerates the references
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: matlab-actions/setup-matlab@31e8a613854930ab264642ff7484d4461689f95c # v3.2.1
+        with:
+          release: R2026a
+          products: Signal_Processing_Toolbox
+      - name: Regenerate and compare
+        uses: matlab-actions/run-command@6ae2bf9f18a9a17cac2dea4f3b7c57b15ab36fde # v3.4.1
+        with:
+          command: >-
+            cd tests;
+            make_golden_matlab(fullfile(getenv('RUNNER_TEMP'),
+            'golden-matlab'))
+      - name: The committed references are unchanged
+        if: always()
+        run: |
+          git status --porcelain
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: golden-matlab
+          path: ${{ runner.temp }}/golden-matlab
+          if-no-files-found: error
+
+  octave:
+    name: GNU Octave (Ubuntu package)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Octave
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends octave
+      - name: Run the test suite
+        working-directory: tests
+        run: |
+          octave-cli --version | head -1
+          octave-cli --no-gui --eval "run_tests"
