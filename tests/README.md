@@ -171,8 +171,8 @@ tests/    run_tests.m   common/  dfa/   fixtures/  reference/
   started to check it (skipped, with the reason printed, when MATLAB
   cannot start a second session, as on CI without a licence).
 - The shared helpers are the package `nbtcore` in `common/+nbtcore/`
-  (called `nbtcore.check_signal` and so on; the library needs MATLAB
-  R2021a or GNU Octave 8.4 or newer, the oldest releases CI tests). No `nbt_check_signal` or
+  (called `nbtcore.check_signal` and so on; the library needs at
+  least MATLAB R2021a or GNU Octave 8.4, the oldest releases tested). No `nbt_check_signal` or
   other flat helper name exists.
 - `X = nbtcore.check_signal(X, fs, name)`: a row vector becomes a
   column, single becomes double; errors `nbt:<name>:nonFinite`,
