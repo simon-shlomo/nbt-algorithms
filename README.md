@@ -1,6 +1,7 @@
 # nbt-algorithms
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889906.svg)](https://doi.org/10.5281/zenodo.24889906)
+[![tests](https://github.com/simon-shlomo/nbt-algorithms/actions/workflows/tests.yml/badge.svg)](https://github.com/simon-shlomo/nbt-algorithms/actions/workflows/tests.yml)
 
 The classic NBT algorithms in plain MATLAB, with no toolboxes.
 DFA tested against the original code, run in GNU Octave; filter
