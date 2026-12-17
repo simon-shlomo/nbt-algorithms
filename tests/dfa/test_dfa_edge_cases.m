@@ -92,12 +92,7 @@ X = [x, zeros(6000, 1), x + 1];
 o = {'Normalisation', 'subtract', 'WindowSizes', ...
   [10 20 50 100], 'FitRange', [0.1 1]};
 w = 'nbt:dfa:constant';
-old = warning('query', w);
-restore = onCleanup(@() warning(old.state, w));
-warning('off', w);
-lastwarn('');
-r = nbt_dfa(X, 100, o{:});
-[~, id] = lastwarn();
+[r, ~, id] = capture_warning(@() nbt_dfa(X, 100, o{:}));
 assert_true(strcmp(id, w), ['want warning ' w ', got "' ...
   id '"']);
 assert_true(isnan(r.alpha(2)), 'flat channel alpha NaN');

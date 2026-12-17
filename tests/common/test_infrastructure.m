@@ -23,7 +23,8 @@ tests = {@runner_fails_on_failing_test, ...
   @golden_reproduces_from_vendored_nbt, ...
   @golden_and_fixtures_have_sidecars, ...
   @fixture_signals_have_their_lengths, ...
-  @names_vs_old_nbt_case_insensitive};
+  @names_vs_old_nbt_case_insensitive, ...
+  @read_kv_makes_valid_field_names};
 end
 
 % ---- the runner
@@ -220,6 +221,30 @@ assert_true(strcmp(id, 'nbt:tests:failed'), ...
 end
 
 % ---- golden files and fixtures
+
+% Check that read_kv turns every character of a key outside
+% [A-Za-z0-9_] into '_', the same in MATLAB and Octave.
+function read_kv_makes_valid_field_names()
+d = tempname(tests_root());
+mkdir(d);
+[~, rel] = fileparts(d);
+fid = fopen(fullfile(d, 'kv.meta'), 'w');
+fprintf(fid, '%s\n', 'crosci source: 1 2', 'a-b.c: 3');
+fclose(fid);
+try
+  s = read_kv(fullfile(rel, 'kv.meta'));
+catch err
+  rmdir(d, 's');
+  rethrow(err);
+end
+rmdir(d, 's');
+assert_true(isfield(s, 'crosci_source'), ...
+  'crosci source -> crosci_source');
+assert_true(isequal(s.crosci_source, [1 2]), ...
+  'crosci_source value');
+assert_true(isfield(s, 'a_b_c'), 'a-b.c -> a_b_c');
+assert_true(isequal(s.a_b_c, 3), 'a_b_c value');
+end
 
 % Regenerate the stored reference curves with the vendored
 % NBT implementation.

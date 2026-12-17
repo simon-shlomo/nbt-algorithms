@@ -111,16 +111,12 @@ assert_true(abs(r.alpha(2) - r0.alpha) < 1e-4, ...
   r.alpha(2), r0.alpha));
 end
 
-% Runs X with nbt:dfa:constant off; the warning message.
+% Runs X without printing nbt:dfa:constant; the warning
+% message.
 function [r, msg] = run_quiet(X, o)
 c = silence_few_windows();
 w = 'nbt:dfa:constant';
-old = warning('query', w);
-restore = onCleanup(@() warning(old.state, w));
-warning('off', w);
-lastwarn('');
-r = nbt_dfa(X, 100, o{:});
-[msg, id] = lastwarn();
+[r, msg, id] = capture_warning(@() nbt_dfa(X, 100, o{:}));
 if ~strcmp(id, w)
   msg = '';
 end
